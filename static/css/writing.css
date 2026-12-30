@@ -1,0 +1,51 @@
+:root {
+  color-scheme: light;
+  background: #fafaf8;
+  color: #292d2a;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(3rem, 10vh, 6rem) 1.5rem 3rem; font-size: .9375rem; line-height: 1.65; }
+main { margin-inline: auto; }
+.writing-index { max-width: 28rem; }
+.article-page { max-width: 40rem; }
+a { color: #375d50; text-underline-offset: .2em; overflow-wrap: anywhere; }
+a:hover { color: #173c30; }
+a:focus-visible, summary:focus-visible { outline: 2px solid #375d50; outline-offset: 4px; }
+.back { margin-bottom: 1.5rem; font-size: .8125rem; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; line-height: 1.25; overflow-wrap: anywhere; }
+h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+.article-page h1 { font-size: clamp(1.75rem, 4vw, 2.25rem); margin-bottom: .75rem; }
+.year-group { margin-top: 1.5rem; }
+.year-group h2 { color: #606962; font-family: inherit; font-size: .8125rem; margin: 0 0 .5rem; }
+.post-list { list-style: none; padding: 0; margin: 0; }
+.post-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .75rem; padding: .5rem 0; }
+.post-list time, .metadata, .empty { color: #606962; font-size: .8125rem; }
+.metadata { margin: 0 0 1.75rem; }
+.article-page header { border-bottom: 1px solid #deded9; margin-bottom: 1.75rem; }
+.prose { font-size: 1rem; line-height: 1.75; overflow-wrap: break-word; }
+.prose p { margin: 0 0 1.25rem; }
+.prose h2 { font-size: 1.4rem; margin: 2rem 0 .8rem; }
+.prose h3, .prose h4 { font-size: 1.05rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+.prose img { display: block; max-width: 100%; height: auto; margin: 1.5rem auto; }
+.prose figure { margin: 1.5rem 0; }
+.prose figcaption { font-size: .85rem; color: #606962; text-align: center; }
+.prose ul, .prose ol { margin: 0 0 1.25rem; padding-left: 1.4rem; }
+.prose li + li { margin-top: .25rem; }
+.prose blockquote { border-left: 2px solid #abb9ad; padding-left: 1rem; margin: 1.5rem 0; color: #4f5950; }
+.prose pre { overflow-x: auto; padding: 1rem; border: 1px solid #deded9; border-radius: 4px; line-height: 1.55; }
+.prose code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .85em; }
+.prose :not(pre) > code { background: #eeefeb; padding: .1em .25em; border-radius: 3px; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; max-width: 100%; margin: 1.5rem 0; font-size: .9rem; }
+.prose th, .prose td { text-align: left; border: 1px solid #deded9; padding: .5rem .75rem; }
+.prose th { background: #eeefeb; }
+.prose hr { border: 0; border-top: 1px solid #deded9; margin: 2rem 0; }
+.toc { border: 1px solid #deded9; padding: .75rem 1rem; margin-bottom: 1.5rem; font-size: .875rem; }
+.toc summary { cursor: pointer; }
+.toc ul { padding-left: 1.25rem; }
+footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #deded9; font-size: .8125rem; }
+@media (max-width: 480px) {
+  body { padding-inline: 1rem; }
+  .prose { font-size: .9375rem; }
+}

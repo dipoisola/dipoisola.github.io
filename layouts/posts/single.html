@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ .Description | default .Summary | plainify }}">
+  <title>{{ .Title }} · Dipo</title>
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="stylesheet" href="{{ "css/writing.css" | relURL }}">
+</head>
+<body>
+  <main class="article-page">
+    <nav class="back" aria-label="Navigation"><a href="{{ "posts/" | relURL }}">← Writing</a></nav>
+    <article>
+      <header>
+        <h1>{{ .Title }}</h1>
+        <p class="metadata"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time> · {{ .ReadingTime }} min read</p>
+      </header>
+      {{ if .Params.showToc }}
+        {{ if in .TableOfContents "<li>" }}<details class="toc"><summary>Contents</summary>{{ .TableOfContents }}</details>{{ end }}
+      {{ end }}
+      <div class="prose">{{ .Content }}</div>
+    </article>
+    <footer><a href="{{ "posts/" | relURL }}">All writing</a> · <a href="{{ "" | relURL }}">Home</a></footer>
+  </main>
+</body>
+</html>
