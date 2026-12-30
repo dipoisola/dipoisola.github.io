@@ -1,0 +1,40 @@
+name: Check Hugo build
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Install Hugo
+        run: |
+          wget -O "$RUNNER_TEMP/hugo.deb" https://github.com/gohugoio/hugo/releases/download/v0.124.1/hugo_extended_0.124.1_linux-amd64.deb
+          sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
+      - name: Build site and verify writing routes
+        run: |
+          cat > content/posts/ci-check.md <<'POST'
+          ---
+          title: "CI article"
+          date: 2024-01-01
+          draft: false
+          showToc: true
+          ---
+          ## Example section
+          A test article for verifying the Hugo templates.
+          ```go
+          fmt.Println("hello")
+          ```
+          POST
+          hugo --gc --minify --destination "$RUNNER_TEMP/site" --baseURL https://dipofal.co/
+          test -f "$RUNNER_TEMP/site/posts/index.html"
+          grep -q 'Writing' "$RUNNER_TEMP/site/index.html"
+          grep -q 'CI article' "$RUNNER_TEMP/site/posts/index.html"
+          test -f "$RUNNER_TEMP/site/posts/ci-check/index.html"
+          grep -q 'Example section' "$RUNNER_TEMP/site/posts/ci-check/index.html"
+          test ! -f "$RUNNER_TEMP/site/posts/01/index.html"
+          test ! -f "$RUNNER_TEMP/site/posts/02/index.html"
